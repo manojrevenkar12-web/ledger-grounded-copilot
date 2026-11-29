@@ -1,0 +1,85 @@
+# Hidden truth of the simulated bank book. Only src/lgc/world and src/lgc/lab read this file.
+months: 24                       # 2024-11 .. 2026-10; the bank's "today" is the end of 2026-10
+first_month: "2024-11"
+home_currency: USD
+industries:                      # base gross margin, customers, suppliers, days to pay, seasonality amplitude, card share
+  wholesale:     {margin: 0.22, customers: [12, 40], suppliers: [8, 25], pay_days: [35, 55], season: 0.08, card: 0.45}
+  manufacturing: {margin: 0.31, customers: [6, 20], suppliers: [10, 30], pay_days: [40, 70], season: 0.05, card: 0.30}
+  services:      {margin: 0.55, customers: [8, 30], suppliers: [4, 12], pay_days: [25, 45], season: 0.04, card: 0.60}
+  retail:        {margin: 0.38, customers: [25, 60], suppliers: [8, 20], pay_days: [5, 20], season: 0.25, card: 0.50}
+  construction:  {margin: 0.18, customers: [4, 12], suppliers: [10, 25], pay_days: [50, 90], season: 0.12, card: 0.25}
+  healthcare:    {margin: 0.42, customers: [5, 15], suppliers: [6, 18], pay_days: [45, 80], season: 0.03, card: 0.35}
+revenue_per_month: [150000, 2500000]   # log-uniform
+opex_share_of_gross_profit: {payroll: [0.35, 0.60], rent: [0.05, 0.12], other: [0.08, 0.15]}
+one_off_invoice_rate: 0.03       # per client-month: a single large invoice (3-6x a normal one)
+events:                          # each client gets 0, 1 or 2 events starting between months 12 and 21
+  rate: {none: 0.4, one: 0.45, two: 0.15}
+  effects:
+    late_payers:     {days_added: [35, 60]}             # a top customer starts paying much later
+    margin_squeeze:  {price_up: [0.12, 0.25]}           # a key supplier raises prices
+    concentration:   {share: [0.30, 0.50]}              # one customer grows to this share of revenue over three months
+    cash_drain:      {monthly_outflow_of_revenue: [0.20, 0.35]}
+    new_supplier:    {share_of_cogs: [0.25, 0.40]}      # a large new supplier that accepts cards
+    fx_shift:        {foreign_share: [0.25, 0.45]}      # new customers invoiced in EUR/GBP
+question_difficulty: {plain: 0.7, hard: 0.3}            # hard = colloquial phrasing, relative periods, synonyms
+splits:
+  dev:
+    seeds: [1, 2]
+    pilot_seed: 0                # the pilot the eval sets are built from: team-written cases and banker corrections
+    clients: 40
+    industries: {wholesale: 0.3, manufacturing: 0.2, services: 0.2, retail: 0.2, construction: 0.1}
+    stale_share: 0.08            # connector last synced 1-2 months ago
+    industry_shock: {industry: wholesale, from_month: 17, months: 4, margin_points: -0.04}
+    event_mix: {late_payers: 0.2, margin_squeeze: 0.2, concentration: 0.15, cash_drain: 0.15, new_supplier: 0.15, fx_shift: 0.15}
+    question_mix: {lookup: 0.30, compare: 0.20, ranking: 0.12, ratio: 0.10, explain: 0.08, unanswerable: 0.12, stale: 0.08}
+    hard_phrasing: 0.3
+  heldout:
+    seeds: [11, 12, 13]
+    clients: 40
+    industries: {wholesale: 0.15, manufacturing: 0.25, services: 0.15, retail: 0.1, construction: 0.1, healthcare: 0.25}
+    stale_share: 0.15
+    industry_shock: {industry: manufacturing, from_month: 16, months: 5, margin_points: -0.05}
+    event_mix: {late_payers: 0.15, margin_squeeze: 0.15, concentration: 0.1, cash_drain: 0.2, new_supplier: 0.15, fx_shift: 0.25}
+    question_mix: {lookup: 0.22, compare: 0.24, ranking: 0.10, ratio: 0.10, explain: 0.12, unanswerable: 0.12, stale: 0.10}
+    hard_phrasing: 0.5
+questions_per_client: 15
+# How the simulated models behave. The assistant never sees these numbers; it only sees what models return.
+models:
+  small:
+    parse_error: {plain: 0.02, hard: 0.25}
+    parse_misses_unsupported: 0.30      # takes a forecast or out-of-books question as answerable
+    compose_slip: 0.06                  # per number written
+    compose_invent: 0.05                # adds a number no tool returned
+    explain_wrong: 0.30
+    raw_line_scale: 900                 # P(right) from raw ledger lines = exp(-lines / scale)
+    raw_abstain: 0.25                   # abstains on an unanswerable question when reading raw books
+    sql_definition_error: 0.30          # writes its own SQL with a wrong business definition
+  medium:
+    parse_error: {plain: 0.01, hard: 0.12}
+    parse_misses_unsupported: 0.15
+    compose_slip: 0.025
+    compose_invent: 0.02
+    explain_wrong: 0.15
+    raw_line_scale: 2500
+    raw_abstain: 0.45
+    sql_definition_error: 0.18
+  large:
+    parse_error: {plain: 0.005, hard: 0.05}
+    parse_misses_unsupported: 0.06
+    compose_slip: 0.01
+    compose_invent: 0.008
+    explain_wrong: 0.07
+    raw_line_scale: 6000
+    raw_abstain: 0.65
+    sql_definition_error: 0.10
+  confidence: {right: [8, 2], wrong: [3, 3]}   # beta parameters of the parse confidence a model reports
+  signal_scan:                                  # reading a monthly summary of a client's books
+    recall: {small: 0.45, medium: 0.6, large: 0.72}
+    false_alarm_per_client_month: {small: 0.08, medium: 0.05, large: 0.035}
+    false_alarm_in_industry_shock: 0.45
+    review_keeps_true: 0.95                     # reviewing a detector's candidate with peer context
+    review_drops_false: 0.65
+synthetic_evals: {per_client: 5, mix: {lookup: 0.7, compare: 0.2, ranking: 0.1}, hard_phrasing: 0.0}
+bankers:
+  notice_wrong: 0.5               # a banker notices a confidently wrong answer and corrects it
+  notice_refusal: 0.8             # a banker pushes back on an unnecessary "I don't know"

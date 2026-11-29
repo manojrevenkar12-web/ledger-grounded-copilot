@@ -1,0 +1,257 @@
+{
+ "answers": {
+  "platform": {
+   "accuracy": 0.9433,
+   "by_type": {
+    "compare": 0.94,
+    "explain": 0.7121,
+    "lookup": 0.9574,
+    "ranking": 0.9535,
+    "ratio": 0.9399,
+    "stale": 1.0,
+    "unanswerable": 0.9184
+   },
+   "checked_share": 1.0,
+   "confidently_wrong": 0.0561,
+   "fallback_share": 0.0056,
+   "label": "Assistant: semantic layer, checked numbers, routed models",
+   "p50_latency_s": 2.84,
+   "p95_latency_s": 8.0067,
+   "parse_escalations": 0.1567,
+   "standardised_to_dev_mix": 0.9308,
+   "unnecessary_abstain": 0.0006,
+   "usd_per_1000_answers": 1.4699
+  },
+  "platform_large_only": {
+   "accuracy": 0.965,
+   "by_type": {
+    "compare": 0.9709,
+    "explain": 0.7652,
+    "lookup": 0.9732,
+    "ranking": 0.9676,
+    "ratio": 0.9746,
+    "stale": 0.981,
+    "unanswerable": 0.9445
+   },
+   "checked_share": 1.0,
+   "confidently_wrong": 0.035,
+   "fallback_share": 0.0006,
+   "label": "Assistant on the largest model only",
+   "p50_latency_s": 9.04,
+   "p95_latency_s": 9.04,
+   "parse_escalations": 0.0,
+   "standardised_to_dev_mix": 0.9527,
+   "unnecessary_abstain": 0.0,
+   "usd_per_1000_answers": 5.498
+  },
+  "platform_model_definitions": {
+   "accuracy": 0.8117,
+   "by_type": {
+    "compare": 0.7643,
+    "explain": 0.7121,
+    "lookup": 0.7616,
+    "ranking": 0.9535,
+    "ratio": 0.6774,
+    "stale": 1.0,
+    "unanswerable": 0.9184
+   },
+   "checked_share": 1.0,
+   "confidently_wrong": 0.1878,
+   "fallback_share": 0.0056,
+   "label": "Assistant, model writes its own metric definitions (ablation)",
+   "p50_latency_s": 4.24,
+   "p95_latency_s": 9.4067,
+   "parse_escalations": 0.1567,
+   "standardised_to_dev_mix": 0.8107,
+   "unnecessary_abstain": 0.0006,
+   "usd_per_1000_answers": 1.5466
+  },
+  "platform_no_parse_escalation": {
+   "accuracy": 0.8589,
+   "by_type": {
+    "compare": 0.8736,
+    "explain": 0.5985,
+    "lookup": 0.8899,
+    "ranking": 0.8493,
+    "ratio": 0.8542,
+    "stale": 0.9676,
+    "unanswerable": 0.7698
+   },
+   "checked_share": 1.0,
+   "confidently_wrong": 0.1383,
+   "fallback_share": 0.0067,
+   "label": "Assistant, no second opinion on unsure parses (ablation)",
+   "p50_latency_s": 2.84,
+   "p95_latency_s": 8.0067,
+   "parse_escalations": 0.0,
+   "standardised_to_dev_mix": 0.8467,
+   "unnecessary_abstain": 0.0028,
+   "usd_per_1000_answers": 1.1972
+  },
+  "platform_no_verifier": {
+   "accuracy": 0.8422,
+   "by_type": {
+    "compare": 0.7699,
+    "explain": 0.7121,
+    "lookup": 0.8611,
+    "ranking": 0.7401,
+    "ratio": 0.9353,
+    "stale": 1.0,
+    "unanswerable": 0.9184
+   },
+   "checked_share": 0.0,
+   "confidently_wrong": 0.1572,
+   "fallback_share": 0.0,
+   "label": "Assistant without the number check (ablation)",
+   "p50_latency_s": 2.84,
+   "p95_latency_s": 6.6733,
+   "parse_escalations": 0.1567,
+   "standardised_to_dev_mix": 0.8418,
+   "unnecessary_abstain": 0.0006,
+   "usd_per_1000_answers": 0.965
+  },
+  "platform_small_only": {
+   "accuracy": 0.8578,
+   "by_type": {
+    "compare": 0.8736,
+    "explain": 0.4848,
+    "lookup": 0.8899,
+    "ranking": 0.8493,
+    "ratio": 0.8542,
+    "stale": 0.9676,
+    "unanswerable": 0.7698
+   },
+   "checked_share": 1.0,
+   "confidently_wrong": 0.1394,
+   "fallback_share": 0.0233,
+   "label": "Assistant on the smallest model only (cost cut under test)",
+   "p50_latency_s": 2.84,
+   "p95_latency_s": 4.5067,
+   "parse_escalations": 0.0,
+   "standardised_to_dev_mix": 0.8376,
+   "unnecessary_abstain": 0.0028,
+   "usd_per_1000_answers": 0.2681
+  },
+  "raw_large": {
+   "accuracy": 0.7778,
+   "by_type": {
+    "compare": 0.791,
+    "explain": 0.7121,
+    "lookup": 0.9455,
+    "ranking": 0.7051,
+    "ratio": 0.9477,
+    "stale": 0.1905,
+    "unanswerable": 0.6014
+   },
+   "checked_share": 0.0,
+   "confidently_wrong": 0.2222,
+   "fallback_share": 0.0,
+   "label": "Status quo: last 12 months of ledger lines in the strongest model's prompt",
+   "p50_latency_s": 5.1667,
+   "p95_latency_s": 5.1667,
+   "parse_escalations": 0.0,
+   "standardised_to_dev_mix": 0.7656,
+   "unnecessary_abstain": 0.0,
+   "usd_per_1000_answers": 43.162
+  }
+ },
+ "questions": {
+  "compare": 171.3333,
+  "explain": 6.3333,
+  "lookup": 163.3333,
+  "ranking": 73.3333,
+  "ratio": 64.3333,
+  "stale": 31.6667,
+  "unanswerable": 89.6667
+ },
+ "seeds": [
+  11,
+  12,
+  13
+ ],
+ "signals": {
+  "classical": {
+   "alerts": 32.6667,
+   "events": 30.6667,
+   "false_alarms_per_100_client_months": 2.6145,
+   "label": "Robust z-score against the client's own history",
+   "mean_lead_months": 0.9604,
+   "precision": 0.6225,
+   "recall": 0.6576,
+   "recall_by_kind": {
+    "cash_drain": 0.5476,
+    "concentration": 0.6825,
+    "fx_shift": 0.9583,
+    "late_payers": 0.3333,
+    "margin_squeeze": 0.4667,
+    "new_supplier": 1.0
+   },
+   "usd_per_1000_clients_per_month": 0.0
+  },
+  "classical_peers": {
+   "alerts": 26.3333,
+   "events": 30.6667,
+   "false_alarms_per_100_client_months": 1.3442,
+   "label": "Robust z-score, industry-wide moves filtered by peers",
+   "mean_lead_months": 0.974,
+   "precision": 0.7554,
+   "recall": 0.6465,
+   "recall_by_kind": {
+    "cash_drain": 0.5476,
+    "concentration": 0.6825,
+    "fx_shift": 0.9583,
+    "late_payers": 0.3333,
+    "margin_squeeze": 0.4,
+    "new_supplier": 1.0
+   },
+   "usd_per_1000_clients_per_month": 0.0
+  },
+  "hybrid": {
+   "alerts": 41,
+   "events": 30.6667,
+   "false_alarms_per_100_client_months": 3.5365,
+   "label": "Lower-threshold detector, model reviews the candidates",
+   "mean_lead_months": 0.9322,
+   "precision": 0.5909,
+   "recall": 0.7895,
+   "recall_by_kind": {
+    "cash_drain": 0.6905,
+    "concentration": 0.746,
+    "fx_shift": 1.0,
+    "late_payers": 0.5889,
+    "margin_squeeze": 0.8667,
+    "new_supplier": 1.0
+   },
+   "usd_per_1000_clients_per_month": 2.0857
+  },
+  "llm_scan": {
+   "alerts": 46,
+   "events": 30.6667,
+   "false_alarms_per_100_client_months": 4.6663,
+   "label": "Model reads every client's monthly summary",
+   "mean_lead_months": 0.6623,
+   "precision": 0.5235,
+   "recall": 0.7862,
+   "recall_by_kind": {
+    "cash_drain": 0.8214,
+    "concentration": 0.9524,
+    "fx_shift": 0.7083,
+    "late_payers": 0.8889,
+    "margin_squeeze": 0.6667,
+    "new_supplier": 0.6528
+   },
+   "usd_per_1000_clients_per_month": 14.0503
+  }
+ },
+ "small_only_vs_current_live": {
+  "ci_high": -0.06,
+  "ci_low": -0.1133,
+  "diff": -0.0856,
+  "verdicts": [
+   "worse",
+   "worse",
+   "worse"
+  ]
+ },
+ "split": "heldout"
+}

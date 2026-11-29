@@ -1,0 +1,45 @@
+# Business and engineering settings the assistant uses. Prices are USD per million tokens.
+models:
+  small:  {input: 0.15, output: 0.60, cached_input: 0.015, latency_s: 0.6, out_tokens_per_s: 150}
+  medium: {input: 0.80, output: 3.20, cached_input: 0.08, latency_s: 1.2, out_tokens_per_s: 90}
+  large:  {input: 3.00, output: 15.00, cached_input: 0.30, latency_s: 2.5, out_tokens_per_s: 60}
+tokens:
+  system_prompt: 1800            # instructions + metric catalogue; cacheable
+  per_ledger_line: 28
+  per_tool_result: 220
+  question: 40
+  parse_output: 80
+  answer_output: 160
+  signal_summary: 3500
+cache: {prefix: true, results: true}
+tool_latency_s: 0.04
+parse:
+  model: small
+  escalate_below_confidence: 0.6  # re-parse with the escalation model when the first parse is unsure
+  escalation_model: large
+compose:
+  default_model: medium           # until routing is learned from evals
+  escalation_model: large
+verify:
+  relative_tolerance: 0.005       # a written number must match a tool value within 0.5%
+  points_tolerance: 0.001         # for percentages written as fractions
+routing:
+  candidates: [small, medium, large]
+  max_accuracy_loss: 0.02         # cheapest model within 2 points of the best on that question type
+  min_cases_per_type: 20          # fewer eval cases than this: keep the strongest model
+evals:
+  bootstrap: 2000
+  just_different_flip_share: 0.05
+signals:
+  history_months: 9               # months of history a detector needs before it speaks
+  z_threshold: 3.5
+  candidate_z_threshold: 2.5      # lower bar when a model reviews the candidates
+  peer_shift_ignore: 0.5          # a move is ignored when most of the industry moved the same way
+  match_window_months: 3
+next_best_action:
+  late_payers: receivables finance or invoice discounting
+  margin_squeeze: supplier finance; review payment terms with the supplier
+  concentration: credit review of the customer exposure
+  cash_drain: working-capital line before runway gets short
+  new_supplier: commercial card or payables programme for the new supplier
+  fx_shift: FX forward or hedging conversation

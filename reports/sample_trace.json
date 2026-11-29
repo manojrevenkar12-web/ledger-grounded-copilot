@@ -1,0 +1,97 @@
+{
+ "question": "is Atlas Foods Inc doing better than a year ago on operating profit? Q2 2026 vs the same quarter last year",
+ "answer": "Operating profit Q1 2026 (2026-01 to 2026-03): $455,155 against $97,081 in Q2 2025 (2025-04 to 2025-06) (368.8%). Source: 428 ledger lines; definition: revenue less COGS and operating costs, before interest and tax.",
+ "cost_usd": 0.007272000000000001,
+ "latency_s": 6.673333333333333,
+ "calls": [
+  {
+   "tier": "small",
+   "step": "parse",
+   "input": 1840,
+   "cached": 0,
+   "output": 80,
+   "cost": 0.000324,
+   "latency": 1.1333333333333333
+  },
+  {
+   "tier": "large",
+   "step": "parse",
+   "input": 1840,
+   "cached": 0,
+   "output": 80,
+   "cost": 0.00672,
+   "latency": 3.833333333333333
+  },
+  {
+   "tier": "small",
+   "step": "compose",
+   "input": 2500,
+   "cached": 1800,
+   "output": 160,
+   "cost": 0.000228,
+   "latency": 1.6666666666666665
+  }
+ ],
+ "trace": [
+  {
+   "span": "model.parse",
+   "tier": "small",
+   "confidence": 0.519,
+   "intent": {
+    "type": "compare",
+    "metric": "operating_profit",
+    "period": [
+     "2026-04",
+     "2026-06"
+    ],
+    "compare_to": [
+     "2025-04",
+     "2025-06"
+    ]
+   }
+  },
+  {
+   "span": "model.parse.escalated",
+   "tier": "large",
+   "confidence": 0.496,
+   "intent": {
+    "type": "compare",
+    "metric": "operating_profit",
+    "period": [
+     "2026-01",
+     "2026-03"
+    ],
+    "compare_to": [
+     "2025-04",
+     "2025-06"
+    ]
+   }
+  },
+  {
+   "span": "tool.compare",
+   "args": {
+    "metric": "operating_profit",
+    "period": [
+     "2026-01",
+     "2026-03"
+    ],
+    "compare_to": [
+     "2025-04",
+     "2025-06"
+    ]
+   }
+  },
+  {
+   "span": "model.compose",
+   "tier": "small",
+   "verify": "ok"
+  },
+  {
+   "span": "done",
+   "wall_ms": 1.28,
+   "cost_usd": 0.007272,
+   "abstained": false,
+   "reason": ""
+  }
+ ]
+}

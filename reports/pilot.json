@@ -1,0 +1,130 @@
+{
+ "eval_sets": {
+  "banker_corrections": {
+   "hard_phrasing": 0.29,
+   "mix": {
+    "compare": 10,
+    "explain": 3,
+    "lookup": 9,
+    "ranking": 7,
+    "ratio": 1,
+    "stale": 9,
+    "unanswerable": 9
+   },
+   "n": 48
+  },
+  "team_written": {
+   "hard_phrasing": 0.0,
+   "mix": {
+    "compare": 42,
+    "lookup": 129,
+    "ranking": 29
+   },
+   "n": 200
+  }
+ },
+ "pilot_questions": 600,
+ "routing": {
+  "compare": "small",
+  "explain": "large",
+  "lookup": "small",
+  "ranking": "small",
+  "ratio": "large"
+ },
+ "routing_accuracy": {
+  "large": {
+   "compare": {
+    "accuracy": 1.0,
+    "n": 52
+   },
+   "explain": {
+    "accuracy": 1.0,
+    "n": 3
+   },
+   "lookup": {
+    "accuracy": 0.9863945578231292,
+    "n": 147
+   },
+   "ranking": {
+    "accuracy": 1.0,
+    "n": 36
+   },
+   "ratio": {
+    "accuracy": 1.0,
+    "n": 1
+   }
+  },
+  "medium": {
+   "compare": {
+    "accuracy": 1.0,
+    "n": 52
+   },
+   "explain": {
+    "accuracy": 0.6666666666666666,
+    "n": 3
+   },
+   "lookup": {
+    "accuracy": 0.9863945578231292,
+    "n": 147
+   },
+   "ranking": {
+    "accuracy": 1.0,
+    "n": 36
+   },
+   "ratio": {
+    "accuracy": 1.0,
+    "n": 1
+   }
+  },
+  "small": {
+   "compare": {
+    "accuracy": 1.0,
+    "n": 52
+   },
+   "explain": {
+    "accuracy": 1.0,
+    "n": 3
+   },
+   "lookup": {
+    "accuracy": 0.9863945578231292,
+    "n": 147
+   },
+   "ranking": {
+    "accuracy": 1.0,
+    "n": 36
+   },
+   "ratio": {
+    "accuracy": 1.0,
+    "n": 1
+   }
+  }
+ },
+ "small_only_vs_current": {
+  "banker_corrections": {
+   "ci": [
+    -0.16666666666666666,
+    -0.020833333333333332
+   ],
+   "diff": -0.08333333333333333,
+   "flips_better": 0,
+   "flips_worse": 4,
+   "n": 48,
+   "new": 0.875,
+   "old": 0.9583333333333334,
+   "verdict": "worse"
+  },
+  "team_written": {
+   "ci": [
+    -0.040124999999999994,
+    -0.005
+   ],
+   "diff": -0.02,
+   "flips_better": 0,
+   "flips_worse": 4,
+   "n": 200,
+   "new": 0.975,
+   "old": 0.995,
+   "verdict": "worse"
+  }
+ }
+}

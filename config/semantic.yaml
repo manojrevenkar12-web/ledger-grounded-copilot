@@ -1,0 +1,30 @@
+# The metric catalogue the assistant may use: the business definitions bankers and analysts agreed.
+# A model never writes its own definition in the production design; it picks a metric and a period, and the
+# semantic layer runs the SQL. `pitfalls` are definitions a model tends to write by itself (used only to show why).
+measures:          # each returns (amount, line_id) rows; :c client, :f first month, :t last month
+  revenue:          "SELECT amount, line_id FROM lines WHERE client_id = :c AND account = 'revenue' AND month BETWEEN :f AND :t"
+  revenue_paid:     "SELECT amount, line_id FROM lines WHERE client_id = :c AND account = 'revenue' AND days_to_pay IS NOT NULL AND month BETWEEN :f AND :t"
+  revenue_foreign:  "SELECT amount, line_id FROM lines WHERE client_id = :c AND account = 'revenue' AND currency <> (SELECT home_currency FROM clients WHERE client_id = :c) AND month BETWEEN :f AND :t"
+  cogs:             "SELECT amount, line_id FROM lines WHERE client_id = :c AND account = 'cogs' AND month BETWEEN :f AND :t"
+  payroll:          "SELECT amount, line_id FROM lines WHERE client_id = :c AND account = 'payroll' AND month BETWEEN :f AND :t"
+  rent:             "SELECT amount, line_id FROM lines WHERE client_id = :c AND account = 'rent' AND month BETWEEN :f AND :t"
+  other_opex:       "SELECT amount, line_id FROM lines WHERE client_id = :c AND account = 'other_opex' AND month BETWEEN :f AND :t"
+  cash_balance:     "SELECT amount, line_id FROM lines WHERE client_id = :c AND account = 'cash_balance' AND month = :t"
+  ar_balance:       "SELECT amount, line_id FROM lines WHERE client_id = :c AND account = 'ar_balance' AND month = :t"
+metrics:
+  revenue:          {formula: "revenue", unit: usd, says: "invoiced revenue, accrual basis"}
+  gross_margin:     {formula: "(revenue - cogs) / revenue", unit: ratio, says: "revenue less cost of goods sold, over revenue"}
+  operating_profit: {formula: "revenue - cogs - payroll - rent - other_opex", unit: usd, says: "revenue less COGS and operating costs, before interest and tax"}
+  cash_end:         {formula: "cash_balance", unit: usd, point: true, says: "cash on hand at the end of the period"}
+  dso:              {formula: "ar_balance / revenue * 91", unit: days, point: true, windows: {revenue: 3}, says: "receivables at period end over the last three months' revenue, times 91 days"}
+  fx_share:         {formula: "revenue_foreign / revenue", unit: ratio, says: "share of revenue invoiced in a foreign currency"}
+pitfalls:
+  revenue:          {cash_basis: "revenue_paid"}
+  gross_margin:     {payroll_in_cogs: "(revenue - cogs - payroll) / revenue"}
+  operating_profit: {forgets_rent: "revenue - cogs - payroll - other_opex"}
+  dso:              {last_month_only: {formula: "ar_balance / revenue * 30", windows: {revenue: 1}}}
+  cash_end:         {month_before: {formula: "cash_balance", shift: -1}}
+  fx_share:         {over_all_costs: "revenue_foreign / (revenue + cogs)"}
+rankings:          # (counterparty, amount, line_ids)
+  customers: "SELECT counterparty, SUM(amount), GROUP_CONCAT(line_id) FROM lines WHERE client_id = :c AND account = 'revenue' AND month BETWEEN :f AND :t GROUP BY counterparty ORDER BY 2 DESC, 1"
+  suppliers: "SELECT counterparty, SUM(amount), GROUP_CONCAT(line_id) FROM lines WHERE client_id = :c AND account = 'cogs' AND month BETWEEN :f AND :t GROUP BY counterparty ORDER BY 2 DESC, 1"
